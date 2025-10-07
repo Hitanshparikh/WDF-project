@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Develop a complete E-commerce website with shopping cart functionality
+Objective: To design and implement a full-featured e-commerce platform including product catalog, shopping cart, user registration, order management, payment integration, and admin panel. The project should demonstrate complex database relationships and secure transaction handling.
+
+Code: https://github.com/cs-cspit/Practical_11_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_11_23CS054/
+
+Learning outcome:
+• I understood complex e-commerce database design and relationships.
+• I learnt session-based shopping cart implementation and order processing.
+• I learnt to implement user authentication and customer account management.
+• I gained knowledge of product management and inventory tracking systems.
+• I developed skills in building secure payment workflows and transaction handling.
+• I understood e-commerce best practices and customer experience optimization.

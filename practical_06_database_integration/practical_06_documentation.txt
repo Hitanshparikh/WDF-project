@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Integrate PHP with MySQL database for data management
+Objective: To design and implement a complete database-driven web application using PHP and MySQL including database connection, CRUD operations, user registration, login system, and data management features with proper security practices.
+
+Code: https://github.com/cs-cspit/Practical_6_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_6_23CS054/
+
+Learning outcome:
+• I understood MySQL database design and table creation principles.
+• I learnt PHP MySQLi extension for database connectivity and operations.
+• I learnt to implement complete CRUD (Create, Read, Update, Delete) operations.
+• I gained knowledge of user authentication and session management with databases.
+• I developed skills in preventing SQL injection and implementing security measures.
+• I understood the integration of frontend forms with backend database operations.

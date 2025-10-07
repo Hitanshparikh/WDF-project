@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Develop PHP basics with server-side processing and form handling
+Objective: To design and implement server-side web applications using PHP including form processing, data validation, file handling, and basic PHP programming concepts. The project should demonstrate proper PHP syntax and server-side logic implementation.
+
+Code: https://github.com/cs-cspit/Practical_5_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_5_23CS054/
+
+Learning outcome:
+• I understood PHP syntax, variables, and basic programming constructs.
+• I learnt server-side form processing and data validation techniques.
+• I learnt to implement file upload and handling functionality in PHP.
+• I gained knowledge of PHP superglobals ($_GET, $_POST, $_SESSION, $_COOKIE).
+• I developed skills in creating dynamic web content with PHP and HTML integration.
+• I understood the difference between client-side and server-side processing.

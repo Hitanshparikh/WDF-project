@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bootstrap Portfolio - Hitansh Parikh</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#">
+                <i class="fas fa-code me-2"></i>Hitansh Parikh
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#home">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#about">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#skills">Skills</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#projects">Projects</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#contact">Contact</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6">
+                    <div class="hero-content">
+                        <h1 class="display-4 fw-bold mb-3">
+                            Hi, I'm <span class="text-primary">Hitansh Parikh</span>
+                        </h1>
+                        <h2 class="h4 text-muted mb-4">Computer Science Student & Web Developer</h2>
+                        <p class="lead mb-4">
+                            Passionate about creating innovative web solutions and exploring the latest technologies 
+                            in software development.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn btn-primary btn-lg me-3">
+                                <i class="fas fa-rocket me-2"></i>View My Work
+                            </a>
+                            <a href="#contact" class="btn btn-outline-primary btn-lg">
+                                <i class="fas fa-envelope me-2"></i>Get In Touch
+                            </a>
+                        </div>
+                        <div class="social-links mt-4">
+                            <a href="#" class="social-link me-3"><i class="fab fa-github"></i></a>
+                            <a href="#" class="social-link me-3"><i class="fab fa-linkedin"></i></a>
+                            <a href="#" class="social-link me-3"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="hero-image">
+                        <div class="profile-card">
+                            <div class="profile-image">
+                                <i class="fas fa-user-graduate"></i>
+                            </div>
+                            <div class="floating-icons">
+                                <i class="fab fa-html5 floating-icon" style="--i:1;"></i>
+                                <i class="fab fa-css3-alt floating-icon" style="--i:2;"></i>
+                                <i class="fab fa-js-square floating-icon" style="--i:3;"></i>
+                                <i class="fab fa-php floating-icon" style="--i:4;"></i>
+                                <i class="fas fa-database floating-icon" style="--i:5;"></i>
+                                <i class="fab fa-bootstrap floating-icon" style="--i:6;"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">About Me</h2>
+                    <p class="text-muted">Student ID: 23CS054</p>
+                </div>
+            </div>
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-4">
+                    <div class="about-content">
+                        <h3 class="mb-3">Hello! I'm Hitansh Parikh</h3>
+                        <p class="mb-3">
+                            I am a Computer Science student with a passion for web development and software engineering. 
+                            Currently pursuing my degree, I enjoy working on challenging projects that push the boundaries 
+                            of what's possible with modern web technologies.
+                        </p>
+                        <p class="mb-4">
+                            My journey in programming started with curiosity about how websites work, and it has evolved 
+                            into a deep appreciation for clean code, user experience, and innovative solutions.
+                        </p>
+                        <div class="about-stats row">
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="stat-number h3 text-primary mb-1">15+</div>
+                                <div class="stat-label small text-muted">Projects</div>
+                            </div>
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="stat-number h3 text-success mb-1">8+</div>
+                                <div class="stat-label small text-muted">Technologies</div>
+                            </div>
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="stat-number h3 text-warning mb-1">2+</div>
+                                <div class="stat-label small text-muted">Years Learning</div>
+                            </div>
+                            <div class="col-6 col-md-3 text-center mb-3">
+                                <div class="stat-number h3 text-info mb-1">100%</div>
+                                <div class="stat-label small text-muted">Dedication</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="about-image">
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-primary"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Started Computer Science</h6>
+                                    <p class="small text-muted mb-0">Began my journey in programming and web development</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-success"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">First Web Project</h6>
+                                    <p class="small text-muted mb-0">Created my first responsive website using HTML, CSS, and JavaScript</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-warning"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Advanced Studies</h6>
+                                    <p class="small text-muted mb-0">Learning advanced web technologies and frameworks</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <div class="timeline-marker bg-info"></div>
+                                <div class="timeline-content">
+                                    <h6 class="fw-bold">Current Focus</h6>
+                                    <p class="small text-muted mb-0">Building complex applications and exploring new technologies</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-5 bg-light">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">Technical Skills</h2>
+                    <p class="text-muted">Technologies I work with</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="skill-category">
+                        <h4 class="mb-3"><i class="fas fa-code me-2 text-primary"></i>Frontend Development</h4>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>HTML5</span>
+                                <span>95%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-danger" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>CSS3 & Bootstrap</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>JavaScript</span>
+                                <span>85%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>Responsive Design</span>
+                                <span>92%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 92%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="skill-category">
+                        <h4 class="mb-3"><i class="fas fa-server me-2 text-success"></i>Backend Development</h4>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>PHP</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-success" style="width: 80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>MySQL</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-primary" style="width: 75%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>REST APIs</span>
+                                <span>70%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-warning" style="width: 70%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item mb-3">
+                            <div class="d-flex justify-content-between mb-1">
+                                <span>AJAX</span>
+                                <span>78%</span>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar bg-info" style="width: 78%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Technology Icons -->
+            <div class="row mt-5">
+                <div class="col-12 text-center">
+                    <h5 class="mb-4">Technologies & Tools</h5>
+                    <div class="tech-icons">
+                        <div class="tech-icon"><i class="fab fa-html5"></i><span>HTML5</span></div>
+                        <div class="tech-icon"><i class="fab fa-css3-alt"></i><span>CSS3</span></div>
+                        <div class="tech-icon"><i class="fab fa-js-square"></i><span>JavaScript</span></div>
+                        <div class="tech-icon"><i class="fab fa-php"></i><span>PHP</span></div>
+                        <div class="tech-icon"><i class="fas fa-database"></i><span>MySQL</span></div>
+                        <div class="tech-icon"><i class="fab fa-bootstrap"></i><span>Bootstrap</span></div>
+                        <div class="tech-icon"><i class="fab fa-git-alt"></i><span>Git</span></div>
+                        <div class="tech-icon"><i class="fas fa-code"></i><span>VS Code</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title">My Projects</h2>
+                    <p class="text-muted">Some of my recent work</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-buttons">
+                                    <a href="#" class="btn btn-light btn-sm me-2">
+                                        <i class="fas fa-eye me-1"></i>Demo
+                                    </a>
+                                    <a href="#" class="btn btn-light btn-sm">
+                                        <i class="fab fa-github me-1"></i>Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-placeholder">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h5>Student Portal</h5>
+                            <p class="text-muted">A comprehensive student management system with responsive design.</p>
+                            <div class="project-tech">
+                                <span class="badge bg-danger">HTML</span>
+                                <span class="badge bg-primary">CSS</span>
+                                <span class="badge bg-warning text-dark">JavaScript</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-buttons">
+                                    <a href="#" class="btn btn-light btn-sm me-2">
+                                        <i class="fas fa-eye me-1"></i>Demo
+                                    </a>
+                                    <a href="#" class="btn btn-light btn-sm">
+                                        <i class="fab fa-github me-1"></i>Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-placeholder">
+                                <i class="fas fa-database"></i>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h5>Library Management</h5>
+                            <p class="text-muted">Database-driven application for managing library operations.</p>
+                            <div class="project-tech">
+                                <span class="badge bg-success">PHP</span>
+                                <span class="badge bg-info">MySQL</span>
+                                <span class="badge bg-primary">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-buttons">
+                                    <a href="#" class="btn btn-light btn-sm me-2">
+                                        <i class="fas fa-eye me-1"></i>Demo
+                                    </a>
+                                    <a href="#" class="btn btn-light btn-sm">
+                                        <i class="fab fa-github me-1"></i>Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-placeholder">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h5>AJAX Dashboard</h5>
+                            <p class="text-muted">Real-time data dashboard using AJAX and external APIs.</p>
+                            <div class="project-tech">
+                                <span class="badge bg-warning text-dark">JavaScript</span>
+                                <span class="badge bg-success">AJAX</span>
+                                <span class="badge bg-info">APIs</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-buttons">
+                                    <a href="#" class="btn btn-light btn-sm me-2">
+                                        <i class="fas fa-eye me-1"></i>Demo
+                                    </a>
+                                    <a href="#" class="btn btn-light btn-sm">
+                                        <i class="fab fa-github me-1"></i>Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-placeholder">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h5>Responsive Portfolio</h5>
+                            <p class="text-muted">Mobile-first responsive portfolio website with modern design.</p>
+                            <div class="project-tech">
+                                <span class="badge bg-primary">Bootstrap</span>
+                                <span class="badge bg-danger">CSS3</span>
+                                <span class="badge bg-warning text-dark">jQuery</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-buttons">
+                                    <a href="#" class="btn btn-light btn-sm me-2">
+                                        <i class="fas fa-eye me-1"></i>Demo
+                                    </a>
+                                    <a href="#" class="btn btn-light btn-sm">
+                                        <i class="fab fa-github me-1"></i>Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-placeholder">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h5>E-commerce Platform</h5>
+                            <p class="text-muted">Full-featured online shopping cart with payment integration.</p>
+                            <div class="project-tech">
+                                <span class="badge bg-success">PHP</span>
+                                <span class="badge bg-warning text-dark">JavaScript</span>
+                                <span class="badge bg-info">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4 col-md-6 mb-4">
+                    <div class="project-card">
+                        <div class="project-image">
+                            <div class="project-overlay">
+                                <div class="project-buttons">
+                                    <a href="#" class="btn btn-light btn-sm me-2">
+                                        <i class="fas fa-eye me-1"></i>Demo
+                                    </a>
+                                    <a href="#" class="btn btn-light btn-sm">
+                                        <i class="fab fa-github me-1"></i>Code
+                                    </a>
+                                </div>
+                            </div>
+                            <div class="project-placeholder">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                        </div>
+                        <div class="project-content">
+                            <h5>Security Testing</h5>
+                            <p class="text-muted">Web application security testing and vulnerability assessment tools.</p>
+                            <div class="project-tech">
+                                <span class="badge bg-dark">Security</span>
+                                <span class="badge bg-success">PHP</span>
+                                <span class="badge bg-warning text-dark">Testing</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-5 bg-dark text-white">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 text-center mb-5">
+                    <h2 class="section-title text-white">Get In Touch</h2>
+                    <p class="text-muted">Let's work together on your next project</p>
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-lg-8 mx-auto">
+                    <div class="contact-form">
+                        <form id="contactForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label for="name" class="form-label">Name</label>
+                                        <input type="text" class="form-control" id="name" required>
+                                    </div>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <div class="form-group">
+                                        <label for="email" class="form-label">Email</label>
+                                        <input type="email" class="form-control" id="email" required>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <div class="form-group">
+                                    <label for="subject" class="form-label">Subject</label>
+                                    <input type="text" class="form-control" id="subject" required>
+                                </div>
+                            </div>
+                            <div class="mb-4">
+                                <div class="form-group">
+                                    <label for="message" class="form-label">Message</label>
+                                    <textarea class="form-control" id="message" rows="5" required></textarea>
+                                </div>
+                            </div>
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Send Message
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Contact Info -->
+            <div class="row mt-5">
+                <div class="col-lg-4 text-center mb-4">
+                    <div class="contact-info">
+                        <div class="contact-icon mb-3">
+                            <i class="fas fa-envelope"></i>
+                        </div>
+                        <h5>Email</h5>
+                        <p class="text-muted">hitansh.parikh@example.com</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center mb-4">
+                    <div class="contact-info">
+                        <div class="contact-icon mb-3">
+                            <i class="fas fa-phone"></i>
+                        </div>
+                        <h5>Phone</h5>
+                        <p class="text-muted">+91 12345 67890</p>
+                    </div>
+                </div>
+                <div class="col-lg-4 text-center mb-4">
+                    <div class="contact-info">
+                        <div class="contact-icon mb-3">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <h5>Location</h5>
+                        <p class="text-muted">Gujarat, India</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black text-white py-4">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0">&copy; 2024 Hitansh Parikh - 23CS054. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-end">
+                    <div class="social-links">
+                        <a href="#" class="social-link me-3"><i class="fab fa-github"></i></a>
+                        <a href="#" class="social-link me-3"><i class="fab fa-linkedin"></i></a>
+                        <a href="#" class="social-link me-3"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fas fa-envelope"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

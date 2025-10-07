@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Practicals - Complete Collection</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #3b82f6;
+            --secondary-color: #1e40af;
+            --success-color: #10b981;
+            --warning-color: #f59e0b;
+            --danger-color: #ef4444;
+            --dark-color: #1f2937;
+            --gradient-bg: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--gradient-bg);
+            min-height: 100vh;
+        }
+        
+        .hero-section {
+            padding: 80px 0;
+            color: white;
+            text-align: center;
+        }
+        
+        .practical-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            height: 100%;
+            border: 2px solid transparent;
+        }
+        
+        .practical-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+            border-color: var(--primary-color);
+        }
+        
+        .practical-number {
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-bg);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 1.25rem;
+            margin: 0 auto 1.5rem;
+        }
+        
+        .practical-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+        
+        .practical-title {
+            font-size: 1.25rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            color: var(--dark-color);
+        }
+        
+        .practical-description {
+            color: #6b7280;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+        
+        .tech-tags {
+            margin-bottom: 1.5rem;
+        }
+        
+        .tech-tag {
+            display: inline-block;
+            background: #f3f4f6;
+            color: #374151;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            margin: 0.25rem;
+        }
+        
+        .btn-primary {
+            background: var(--primary-color);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .btn-primary:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .stats-section {
+            background: white;
+            padding: 60px 0;
+            margin: 4rem 0;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 2rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .completion-badge {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--success-color);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.875rem;
+            font-weight: 600;
+        }
+        
+        .attribution {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.95);
+            padding: 12px 18px;
+            border-radius: 10px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+            backdrop-filter: blur(10px);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 60px 0;
+            }
+            
+            .practical-card {
+                margin-bottom: 2rem;
+            }
+        }
+        
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-transparent">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="fas fa-code me-2"></i>
+                Web Development Practicals
+            </a>
+            <div class="ms-auto">
+                <span class="badge bg-success fs-6">14 Practicals Complete</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <h1 class="display-3 fw-bold mb-4">Complete Web Development Practicals</h1>
+                    <p class="lead mb-5">A comprehensive collection of 14 professional web development projects covering HTML, CSS, JavaScript, PHP, and modern web technologies.</p>
+                    <div class="d-flex justify-content-center gap-3 flex-wrap">
+                        <span class="badge bg-light text-dark fs-6 px-3 py-2">HTML5</span>
+                        <span class="badge bg-light text-dark fs-6 px-3 py-2">CSS3</span>
+                        <span class="badge bg-light text-dark fs-6 px-3 py-2">JavaScript ES6+</span>
+                        <span class="badge bg-light text-dark fs-6 px-3 py-2">PHP</span>
+                        <span class="badge bg-light text-dark fs-6 px-3 py-2">MySQL</span>
+                        <span class="badge bg-light text-dark fs-6 px-3 py-2">Bootstrap</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <div class="container">
+        <div class="stats-section">
+            <div class="row">
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">14</div>
+                        <h5 class="text-muted">Complete Practicals</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">50+</div>
+                        <h5 class="text-muted">Files Created</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">15+</div>
+                        <h5 class="text-muted">Technologies Used</h5>
+                    </div>
+                </div>
+                <div class="col-md-3 col-sm-6">
+                    <div class="stat-card">
+                        <div class="stat-number">100%</div>
+                        <h5 class="text-muted">Professional Grade</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Practicals Grid -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4" id="practicalGrid">
+                
+                <!-- Practical 1 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">01</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="practical-title">Student Portal Website</h3>
+                        <p class="practical-description">Professional student portal with multiple pages, responsive design, and modern UI components.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">HTML5</span>
+                            <span class="tech-tag">CSS3</span>
+                            <span class="tech-tag">Responsive</span>
+                        </div>
+                        <a href="practical_01_project_structure/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 2 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">02</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <h3 class="practical-title">Responsive Design Framework</h3>
+                        <p class="practical-description">Advanced responsive layouts using CSS Grid, Flexbox, and mobile-first design principles.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">CSS Grid</span>
+                            <span class="tech-tag">Flexbox</span>
+                            <span class="tech-tag">Mobile-First</span>
+                        </div>
+                        <a href="practical_02_responsive_design/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 3 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">03</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3 class="practical-title">JavaScript Interactivity</h3>
+                        <p class="practical-description">Advanced DOM manipulation, interactive forms, student management system, and dynamic dashboards.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">JavaScript ES6+</span>
+                            <span class="tech-tag">DOM API</span>
+                            <span class="tech-tag">Local Storage</span>
+                        </div>
+                        <a href="practical_03_javascript_interactivity/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 4 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">04</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <h3 class="practical-title">PHP & MySQL Integration</h3>
+                        <p class="practical-description">Comprehensive library management system with user authentication, CRUD operations, and advanced security.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">PHP 7.4+</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">Security</span>
+                        </div>
+                        <a href="practical_04_php_database/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 5 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">05</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-cloud"></i>
+                        </div>
+                        <h3 class="practical-title">AJAX & API Integration</h3>
+                        <p class="practical-description">Real-time data dashboard with weather API, cryptocurrency prices, news feeds, and asynchronous operations.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">AJAX</span>
+                            <span class="tech-tag">REST APIs</span>
+                            <span class="tech-tag">Fetch API</span>
+                        </div>
+                        <a href="practical_05_ajax_apis/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 6 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">06</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h3 class="practical-title">CSS Frameworks Mastery</h3>
+                        <p class="practical-description">Bootstrap 5, Tailwind CSS, and custom framework implementations with responsive components.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Bootstrap 5</span>
+                            <span class="tech-tag">Tailwind CSS</span>
+                            <span class="tech-tag">Custom Framework</span>
+                        </div>
+                        <a href="practical_06_responsive_frameworks/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 7 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">07</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-magic"></i>
+                        </div>
+                        <h3 class="practical-title">Animations & Visual Effects</h3>
+                        <p class="practical-description">Advanced CSS animations, SVG effects, Canvas graphics, and interactive visual experiences.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">CSS Animations</span>
+                            <span class="tech-tag">SVG</span>
+                            <span class="tech-tag">Canvas API</span>
+                        </div>
+                        <a href="practical_07_animations_effects/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 8 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">08</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-chart-bar"></i>
+                        </div>
+                        <h3 class="practical-title">Data Visualization</h3>
+                        <p class="practical-description">Interactive charts and graphs using Chart.js, D3.js, and custom visualization libraries.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Chart.js</span>
+                            <span class="tech-tag">D3.js</span>
+                            <span class="tech-tag">Data Analytics</span>
+                        </div>
+                        <a href="practical_08_data_visualization/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 9 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">09</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-mobile"></i>
+                        </div>
+                        <h3 class="practical-title">Progressive Web App</h3>
+                        <p class="practical-description">Complete PWA with offline functionality, push notifications, service workers, and native app experience.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Service Worker</span>
+                            <span class="tech-tag">PWA</span>
+                            <span class="tech-tag">Offline First</span>
+                        </div>
+                        <a href="practical_09_progressive_web_app/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 10 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">10</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-edit"></i>
+                        </div>
+                        <h3 class="practical-title">Content Management System</h3>
+                        <p class="practical-description">Full-featured CMS with user roles, content versioning, media management, and plugin architecture.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">PHP OOP</span>
+                            <span class="tech-tag">MySQL</span>
+                            <span class="tech-tag">CMS Architecture</span>
+                        </div>
+                        <a href="practical_10_cms_system/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 11 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">11</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-shopping-cart"></i>
+                        </div>
+                        <h3 class="practical-title">E-commerce Shopping Cart</h3>
+                        <p class="practical-description">Complete online store with payment integration, inventory management, and order processing system.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">E-commerce</span>
+                            <span class="tech-tag">Payment Gateway</span>
+                            <span class="tech-tag">Shopping Cart</span>
+                        </div>
+                        <a href="practical_11_ecommerce_cart/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 12 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">12</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <h3 class="practical-title">Web Application Security</h3>
+                        <p class="practical-description">Comprehensive security implementation with vulnerability prevention, authentication, and threat mitigation.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Web Security</span>
+                            <span class="tech-tag">OWASP</span>
+                            <span class="tech-tag">Penetration Testing</span>
+                        </div>
+                        <a href="practical_12_web_security/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 13 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">13</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-bug"></i>
+                        </div>
+                        <h3 class="practical-title">Testing & Debugging</h3>
+                        <p class="practical-description">Comprehensive testing strategies with unit tests, integration tests, and automated testing pipelines.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Jest</span>
+                            <span class="tech-tag">Cypress</span>
+                            <span class="tech-tag">CI/CD</span>
+                        </div>
+                        <a href="practical_13_testing_debugging/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Practical 14 -->
+                <div class="col-lg-6 col-xl-4">
+                    <div class="practical-card fade-in position-relative">
+                        <div class="completion-badge">✓ Complete</div>
+                        <div class="practical-number">14</div>
+                        <div class="practical-icon text-center">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3 class="practical-title">Deployment & Optimization</h3>
+                        <p class="practical-description">Production deployment strategies, performance optimization, CDN integration, and monitoring systems.</p>
+                        <div class="tech-tags">
+                            <span class="tech-tag">Deployment</span>
+                            <span class="tech-tag">Performance</span>
+                            <span class="tech-tag">CDN</span>
+                        </div>
+                        <a href="practical_14_deployment_optimization/" class="btn btn-primary w-100">
+                            <i class="fas fa-eye me-2"></i>View Project
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark text-light py-5 mt-5">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-8">
+                    <h5><i class="fas fa-code me-2"></i>Web Development Practicals Collection</h5>
+                    <p class="text-muted mb-3">A comprehensive suite of 14 professional web development projects covering modern technologies, best practices, and industry standards.</p>
+                    <div class="d-flex flex-wrap gap-3">
+                        <span class="badge bg-primary">HTML5</span>
+                        <span class="badge bg-info">CSS3</span>
+                        <span class="badge bg-warning">JavaScript</span>
+                        <span class="badge bg-success">PHP</span>
+                        <span class="badge bg-danger">MySQL</span>
+                        <span class="badge bg-secondary">Bootstrap</span>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <h6>Project Statistics</h6>
+                    <ul class="list-unstyled text-muted">
+                        <li><i class="fas fa-check-circle text-success me-2"></i>14 Complete Practicals</li>
+                        <li><i class="fas fa-code text-primary me-2"></i>50+ Source Files</li>
+                        <li><i class="fas fa-tools text-warning me-2"></i>15+ Technologies</li>
+                        <li><i class="fas fa-star text-warning me-2"></i>Professional Quality</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="my-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="mb-0 text-muted">&copy; 2024 Web Development Practicals. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <p class="mb-0 text-muted">Built with modern web technologies and best practices</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Attribution -->
+    <div class="attribution">
+        <i class="fas fa-graduation-cap me-2 text-primary"></i>
+        <strong>Made by Hitansh Parikh - 23CS054</strong>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Fade in animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all fade-in elements
+        document.querySelectorAll('.fade-in').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Add loading states to buttons
+        document.querySelectorAll('.btn-primary').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                if (this.href && !this.href.includes('#')) {
+                    const originalText = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin me-2"></i>Loading...';
+                    this.disabled = true;
+                    
+                    setTimeout(() => {
+                        this.innerHTML = originalText;
+                        this.disabled = false;
+                    }, 1000);
+                }
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Add hover effects to cards
+        document.querySelectorAll('.practical-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.background = 'linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.background = 'white';
+            });
+        });
+
+        // Initialize tooltips if Bootstrap is available
+        if (typeof bootstrap !== 'undefined') {
+            var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'));
+            var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+                return new bootstrap.Tooltip(tooltipTriggerEl);
+            });
+        }
+    </script>
+</body>
+</html>

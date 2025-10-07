@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Develop deployment and optimization strategies for production web applications
+Objective: To design and implement comprehensive deployment pipelines and performance optimization techniques including build automation, CDN configuration, caching strategies, monitoring systems, and security hardening for production web applications.
+
+Code: https://github.com/cs-cspit/Practical_14_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_14_23CS054/
+
+Learning outcome:
+• I understood CI/CD pipeline implementation and automated deployment strategies.
+• I learnt performance optimization techniques including asset minification and compression.
+• I learnt to configure CDN services and implement effective caching mechanisms.
+• I gained knowledge of production monitoring and alerting systems.
+• I developed skills in server configuration and security hardening practices.
+• I understood scalability considerations and optimization for high-traffic applications.

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Management - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <span>🚀</span>
+                EduPortal Interactive
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="student-management.html" class="active">Students</a></li>
+                <li><a href="interactive-forms.html">Forms</a></li>
+                <li><a href="data-visualization.html">Charts</a></li>
+                <li><a href="mini-games.html">Games</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Header Section -->
+        <section class="section">
+            <div class="container">
+                <div class="card" style="background: linear-gradient(135deg, #10b981 0%, #059669 100%); color: white; text-align: center;">
+                    <h1 style="color: white; margin-bottom: 1rem;">Student Management System</h1>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem;">
+                        Complete CRUD operations with local storage, real-time search, and data validation
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Statistics -->
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-4">
+                    <div class="card card-interactive">
+                        <div class="card-header">
+                            <h3>Total Students</h3>
+                            <span style="font-size: 2rem;">👥</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary-color);" id="totalStudents">0</div>
+                        <p class="text-muted">Registered students</p>
+                    </div>
+                    
+                    <div class="card card-interactive">
+                        <div class="card-header">
+                            <h3>Active Today</h3>
+                            <span style="font-size: 2rem;">🟢</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--success-color);" id="activeStudents">0</div>
+                        <p class="text-muted">Online now</p>
+                    </div>
+                    
+                    <div class="card card-interactive">
+                        <div class="card-header">
+                            <h3>New This Week</h3>
+                            <span style="font-size: 2rem;">📈</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--warning-color);" id="newStudents">0</div>
+                        <p class="text-muted">Recent registrations</p>
+                    </div>
+                    
+                    <div class="card card-interactive">
+                        <div class="card-header">
+                            <h3>Completion Rate</h3>
+                            <span style="font-size: 2rem;">🎯</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--error-color);" id="completionRate">0%</div>
+                        <p class="text-muted">Average completion</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Student Management Interface -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Student Records</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-primary" onclick="openAddStudentModal()">Add Student</button>
+                            <button class="btn btn-secondary" onclick="exportStudentsData()">Export Data</button>
+                            <button class="btn btn-warning" onclick="importSampleData()">Import Sample</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Search and Filter Controls -->
+                    <div style="display: grid; grid-template-columns: 1fr auto auto; gap: 1rem; margin-bottom: 1.5rem; align-items: end;">
+                        <div class="search-box">
+                            <input type="text" class="form-control search-input" id="studentSearch" placeholder="Search students by name, email, or course..." autocomplete="off">
+                            <span class="search-icon">🔍</span>
+                        </div>
+                        
+                        <div class="form-group" style="margin: 0; min-width: 150px;">
+                            <label class="form-label">Filter by Course</label>
+                            <select class="form-control" id="courseFilter">
+                                <option value="">All Courses</option>
+                                <option value="Web Development">Web Development</option>
+                                <option value="Data Science">Data Science</option>
+                                <option value="Mobile Development">Mobile Development</option>
+                                <option value="UI/UX Design">UI/UX Design</option>
+                                <option value="Cloud Computing">Cloud Computing</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group" style="margin: 0; min-width: 120px;">
+                            <label class="form-label">Filter by Status</label>
+                            <select class="form-control" id="statusFilter">
+                                <option value="">All Status</option>
+                                <option value="Active">Active</option>
+                                <option value="Inactive">Inactive</option>
+                                <option value="Suspended">Suspended</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <!-- Active Filters -->
+                    <div class="filter-tags" id="activeFilters"></div>
+                    
+                    <!-- Students Table -->
+                    <div class="table-container">
+                        <table class="table" id="studentsTable">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortStudents('name')">Name <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortStudents('email')">Email <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortStudents('course')">Course <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortStudents('enrollmentDate')">Enrolled <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortStudents('status')">Status <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortStudents('progress')">Progress <span class="sort-indicator">↕️</span></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="studentsTableBody">
+                                <!-- Dynamic content will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div id="noStudentsMessage" class="text-center" style="padding: 3rem; display: none;">
+                        <div style="font-size: 3rem; margin-bottom: 1rem;">📚</div>
+                        <h3>No students found</h3>
+                        <p class="text-muted">Add your first student or adjust your search filters</p>
+                        <button class="btn btn-primary" onclick="openAddStudentModal()">Add First Student</button>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div style="display: flex; justify-content: between; align-items: center; margin-top: 1.5rem; flex-wrap: wrap; gap: 1rem;">
+                        <div id="studentCount" class="text-muted">Showing 0 students</div>
+                        <div id="pagination" style="display: flex; gap: 0.5rem; align-items: center;">
+                            <!-- Pagination controls will be added here -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Bulk Actions -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Bulk Actions</h3>
+                        <div style="display: flex; gap: 0.5rem;">
+                            <button class="btn btn-secondary btn-small" onclick="selectAllStudents()">Select All</button>
+                            <button class="btn btn-secondary btn-small" onclick="clearSelection()">Clear Selection</button>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 1rem; align-items: center; flex-wrap: wrap;">
+                        <span id="selectedCount" class="text-muted">0 students selected</span>
+                        <button class="btn btn-warning" onclick="bulkUpdateStatus()" id="bulkStatusBtn" disabled>Update Status</button>
+                        <button class="btn btn-info" onclick="bulkAssignCourse()" id="bulkCourseBtn" disabled>Assign Course</button>
+                        <button class="btn btn-error" onclick="bulkDeleteStudents()" id="bulkDeleteBtn" disabled>Delete Selected</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Add/Edit Student Modal -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content" style="max-width: 600px;">
+            <div class="modal-header">
+                <h3 id="modalTitle">Add New Student</h3>
+                <button class="modal-close" onclick="closeStudentModal()">&times;</button>
+            </div>
+            
+            <form id="studentForm" onsubmit="handleStudentFormSubmit(event)">
+                <input type="hidden" id="studentId" name="studentId">
+                
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">First Name *</label>
+                        <input type="text" class="form-control" id="firstName" name="firstName" required>
+                        <div class="error-message">Please enter first name</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Last Name *</label>
+                        <input type="text" class="form-control" id="lastName" name="lastName" required>
+                        <div class="error-message">Please enter last name</div>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address *</label>
+                    <input type="email" class="form-control" id="email" name="email" required>
+                    <div class="error-message">Please enter a valid email address</div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Phone Number</label>
+                        <input type="tel" class="form-control" id="phone" name="phone">
+                        <div class="error-message">Please enter a valid phone number</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth</label>
+                        <input type="date" class="form-control" id="dateOfBirth" name="dateOfBirth">
+                    </div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Course *</label>
+                        <select class="form-control" id="course" name="course" required>
+                            <option value="">Select a course</option>
+                            <option value="Web Development">Web Development</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Mobile Development">Mobile Development</option>
+                            <option value="UI/UX Design">UI/UX Design</option>
+                            <option value="Cloud Computing">Cloud Computing</option>
+                            <option value="Cybersecurity">Cybersecurity</option>
+                        </select>
+                        <div class="error-message">Please select a course</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Status</label>
+                        <select class="form-control" id="status" name="status">
+                            <option value="Active">Active</option>
+                            <option value="Inactive">Inactive</option>
+                            <option value="Suspended">Suspended</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="grid grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Progress (%)</label>
+                        <input type="number" class="form-control" id="progress" name="progress" min="0" max="100" value="0">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Enrollment Date</label>
+                        <input type="date" class="form-control" id="enrollmentDate" name="enrollmentDate">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Notes</label>
+                    <textarea class="form-control" id="notes" name="notes" rows="3" placeholder="Additional notes about the student..."></textarea>
+                </div>
+                
+                <div class="card-actions">
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Add Student</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeStudentModal()">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <footer style="background: #1f2937; color: white; padding: 2rem 0; text-align: center; margin-top: 3rem;">
+        <div class="container">
+            <p>&copy; 2024 EduPortal Interactive - Made by Hitansh Parikh - 23CS054. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="student-manager.js"></script>
+</body>
+</html>

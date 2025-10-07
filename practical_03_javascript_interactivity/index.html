@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Dashboard - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <a href="#" class="logo">
+                <span>🚀</span>
+                EduPortal Interactive
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html" class="active">Dashboard</a></li>
+                <li><a href="student-management.html">Students</a></li>
+                <li><a href="interactive-forms.html">Forms</a></li>
+                <li><a href="data-visualization.html">Charts</a></li>
+                <li><a href="mini-games.html">Games</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Welcome Section -->
+        <section class="section">
+            <div class="container">
+                <div class="card" style="background: linear-gradient(135deg, #1e40af 0%, #4f46e5 100%); color: white; text-align: center;">
+                    <h1 style="color: white; margin-bottom: 1rem;">Interactive JavaScript Dashboard</h1>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem; margin-bottom: 2rem;">
+                        Explore dynamic features, real-time interactions, and JavaScript DOM manipulation
+                    </p>
+                    <div id="clock" style="font-size: 1.5rem; font-weight: 600; margin-bottom: 1rem;"></div>
+                    <div id="greeting" style="font-size: 1.1rem; color: rgba(255, 255, 255, 0.8);"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Stats -->
+        <section class="section">
+            <div class="container">
+                <div class="grid grid-4">
+                    <div class="card card-interactive" data-stat="users">
+                        <div class="card-header">
+                            <h3>Active Users</h3>
+                            <span style="font-size: 2rem;">👥</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--primary-color); margin-bottom: 0.5rem;" id="userCount">0</div>
+                        <p class="text-muted">Online right now</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 75%;"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-interactive" data-stat="courses">
+                        <div class="card-header">
+                            <h3>Courses</h3>
+                            <span style="font-size: 2rem;">📚</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--success-color); margin-bottom: 0.5rem;" id="courseCount">0</div>
+                        <p class="text-muted">Available courses</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 60%; background: var(--success-color);"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-interactive" data-stat="assignments">
+                        <div class="card-header">
+                            <h3>Assignments</h3>
+                            <span style="font-size: 2rem;">📝</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--warning-color); margin-bottom: 0.5rem;" id="assignmentCount">0</div>
+                        <p class="text-muted">Pending submissions</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 40%; background: var(--warning-color);"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="card card-interactive" data-stat="achievements">
+                        <div class="card-header">
+                            <h3>Achievements</h3>
+                            <span style="font-size: 2rem;">🏆</span>
+                        </div>
+                        <div style="font-size: 2rem; font-weight: 700; color: var(--error-color); margin-bottom: 0.5rem;" id="achievementCount">0</div>
+                        <p class="text-muted">Unlocked badges</p>
+                        <div class="progress">
+                            <div class="progress-bar" style="width: 85%; background: var(--error-color);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Components -->
+        <section class="section">
+            <div class="container">
+                <h2 class="text-center mb-3">Interactive Components</h2>
+                
+                <div class="grid grid-2">
+                    <!-- Tabs Demo -->
+                    <div class="card">
+                        <h3>Interactive Tabs</h3>
+                        <div class="tabs">
+                            <ul class="tab-nav">
+                                <li><button class="tab-btn active" data-tab="overview">Overview</button></li>
+                                <li><button class="tab-btn" data-tab="analytics">Analytics</button></li>
+                                <li><button class="tab-btn" data-tab="settings">Settings</button></li>
+                            </ul>
+                        </div>
+                        
+                        <div class="tab-content active" id="overview">
+                            <h4>Dashboard Overview</h4>
+                            <p>This tab shows the main dashboard overview with key metrics and quick actions.</p>
+                            <button class="btn btn-primary btn-small" onclick="showToast('Overview tab accessed!', 'info')">Show Toast</button>
+                        </div>
+                        
+                        <div class="tab-content" id="analytics">
+                            <h4>Analytics Data</h4>
+                            <p>Advanced analytics and reporting tools would be displayed here.</p>
+                            <div class="progress">
+                                <div class="progress-bar" style="width: 65%;" id="analyticsProgress"></div>
+                            </div>
+                            <p class="text-muted mt-2">Data processing: 65% complete</p>
+                        </div>
+                        
+                        <div class="tab-content" id="settings">
+                            <h4>User Settings</h4>
+                            <div class="form-group">
+                                <label class="form-label">Theme</label>
+                                <select class="form-control" id="themeSelect">
+                                    <option value="light">Light</option>
+                                    <option value="dark">Dark</option>
+                                    <option value="auto">Auto</option>
+                                </select>
+                            </div>
+                            <button class="btn btn-success btn-small">Save Settings</button>
+                        </div>
+                    </div>
+                    
+                    <!-- Accordion Demo -->
+                    <div class="card">
+                        <h3>FAQ Accordion</h3>
+                        <div class="accordion">
+                            <div class="accordion-item">
+                                <div class="accordion-header" data-target="faq1">
+                                    How do I get started?
+                                </div>
+                                <div class="accordion-content" id="faq1">
+                                    <p>Getting started is easy! Simply create an account, browse our course catalog, and enroll in courses that interest you. Our interactive platform guides you through every step.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" data-target="faq2">
+                                    What features are available?
+                                </div>
+                                <div class="accordion-content" id="faq2">
+                                    <p>We offer interactive dashboards, real-time progress tracking, multimedia content, quizzes, peer collaboration tools, and personalized learning paths.</p>
+                                </div>
+                            </div>
+                            
+                            <div class="accordion-item">
+                                <div class="accordion-header" data-target="faq3">
+                                    How do I track my progress?
+                                </div>
+                                <div class="accordion-content" id="faq3">
+                                    <p>Your progress is automatically tracked and displayed in your dashboard. You can view completion percentages, achievements, and upcoming assignments at any time.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Interactive Search and Filter -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Real-time Search & Filter</h3>
+                        <button class="btn btn-secondary btn-small" onclick="generateRandomCourses()">Generate Random Data</button>
+                    </div>
+                    
+                    <div class="search-box">
+                        <input type="text" class="form-control search-input" id="courseSearch" placeholder="Search courses..." autocomplete="off">
+                        <span class="search-icon">🔍</span>
+                    </div>
+                    
+                    <div class="filter-tags" id="filterTags">
+                        <!-- Dynamic filter tags will be added here -->
+                    </div>
+                    
+                    <div class="table-container">
+                        <table class="table" id="coursesTable">
+                            <thead>
+                                <tr>
+                                    <th onclick="sortTable('name')">Course Name <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortTable('category')">Category <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortTable('duration')">Duration <span class="sort-indicator">↕️</span></th>
+                                    <th onclick="sortTable('level')">Level <span class="sort-indicator">↕️</span></th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="coursesTableBody">
+                                <!-- Dynamic content will be populated here -->
+                            </tbody>
+                        </table>
+                    </div>
+                    
+                    <div class="text-center mt-3">
+                        <button class="btn btn-primary" onclick="loadMoreCourses()">Load More</button>
+                        <span class="text-muted ml-2" id="courseCount">Showing 0 courses</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="section">
+            <div class="container">
+                <h2 class="text-center mb-3">Quick Actions</h2>
+                
+                <div class="grid grid-3">
+                    <div class="card card-interactive" onclick="openModal('studentModal')">
+                        <div class="card-header">
+                            <h3>Add Student</h3>
+                            <span style="font-size: 2rem;">➕</span>
+                        </div>
+                        <p>Quickly add a new student to the system with interactive form validation.</p>
+                    </div>
+                    
+                    <div class="card card-interactive" onclick="startTimer()">
+                        <div class="card-header">
+                            <h3>Study Timer</h3>
+                            <span style="font-size: 2rem;">⏱️</span>
+                        </div>
+                        <p>Start a focus timer for study sessions with break reminders.</p>
+                        <div id="timerDisplay" class="text-center text-primary" style="font-size: 1.5rem; font-weight: 600; margin-top: 1rem;">25:00</div>
+                    </div>
+                    
+                    <div class="card card-interactive" onclick="showRandomQuote()">
+                        <div class="card-header">
+                            <h3>Daily Inspiration</h3>
+                            <span style="font-size: 2rem;">💡</span>
+                        </div>
+                        <p id="dailyQuote">"Click to get an inspiring quote for your learning journey!"</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Drag and Drop Task Manager -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Task Manager (Drag & Drop)</h3>
+                        <button class="btn btn-secondary btn-small" onclick="addNewTask()">Add Task</button>
+                    </div>
+                    
+                    <div class="grid grid-3">
+                        <div>
+                            <h4 class="text-center mb-2">To Do</h4>
+                            <div class="drop-zone" id="todo" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <div class="task draggable" draggable="true" ondragstart="drag(event)" id="task1">
+                                    <h5>Complete JavaScript Assignment</h5>
+                                    <p class="text-muted">Due: Tomorrow</p>
+                                </div>
+                                <div class="task draggable" draggable="true" ondragstart="drag(event)" id="task2">
+                                    <h5>Review CSS Grid Tutorial</h5>
+                                    <p class="text-muted">Due: This week</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-center mb-2">In Progress</h4>
+                            <div class="drop-zone" id="inprogress" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <div class="task draggable" draggable="true" ondragstart="drag(event)" id="task3">
+                                    <h5>Build Responsive Portfolio</h5>
+                                    <p class="text-muted">Started yesterday</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-center mb-2">Completed</h4>
+                            <div class="drop-zone" id="completed" ondrop="drop(event)" ondragover="allowDrop(event)">
+                                <div class="task draggable" draggable="true" ondragstart="drag(event)" id="task4">
+                                    <h5>HTML Fundamentals Quiz</h5>
+                                    <p class="text-muted">Score: 95%</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Modal for Add Student -->
+    <div class="modal" id="studentModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add New Student</h3>
+                <button class="modal-close" onclick="closeModal('studentModal')">&times;</button>
+            </div>
+            
+            <form id="studentForm" onsubmit="handleStudentSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Student Name *</label>
+                    <input type="text" class="form-control" id="studentName" required>
+                    <div class="error-message">Please enter a student name</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email *</label>
+                    <input type="email" class="form-control" id="studentEmail" required>
+                    <div class="error-message">Please enter a valid email</div>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Course</label>
+                    <select class="form-control" id="studentCourse">
+                        <option value="">Select a course</option>
+                        <option value="web-dev">Web Development</option>
+                        <option value="data-science">Data Science</option>
+                        <option value="mobile-dev">Mobile Development</option>
+                    </select>
+                </div>
+                
+                <div class="card-actions">
+                    <button type="submit" class="btn btn-primary">Add Student</button>
+                    <button type="button" class="btn btn-secondary" onclick="closeModal('studentModal')">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer">
+        <!-- Toast notifications will be added here dynamically -->
+    </div>
+
+    <footer style="background: #1f2937; color: white; padding: 2rem 0; text-align: center; margin-top: 3rem;">
+        <div class="container">
+            <p>&copy; 2024 EduPortal Interactive - Made by Hitansh Parikh - 23CS054. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="dashboard.js"></script>
+</body>
+</html>

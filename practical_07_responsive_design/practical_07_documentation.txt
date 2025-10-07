@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Create responsive web design with mobile-first approach
+Objective: To design and implement a fully responsive website that adapts to different screen sizes and devices using CSS Grid, Flexbox, media queries, and mobile-first design principles. The project should demonstrate modern responsive design techniques and accessibility.
+
+Code: https://github.com/cs-cspit/Practical_7_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_7_23CS054/
+
+Learning outcome:
+• I understood mobile-first responsive design methodology and principles.
+• I learnt CSS Grid and Flexbox for creating flexible and adaptive layouts.
+• I learnt to implement effective media queries for different device breakpoints.
+• I gained knowledge of responsive typography and scalable UI components.
+• I developed skills in optimizing images and assets for various screen densities.
+• I understood accessibility considerations in responsive web design.

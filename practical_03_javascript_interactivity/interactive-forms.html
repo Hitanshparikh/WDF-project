@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Forms - EduPortal</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header id="header">
+        <nav class="container">
+            <a href="index.html" class="logo">
+                <span>🚀</span>
+                EduPortal Interactive
+            </a>
+            
+            <ul class="nav-menu">
+                <li><a href="index.html">Dashboard</a></li>
+                <li><a href="student-management.html">Students</a></li>
+                <li><a href="interactive-forms.html" class="active">Forms</a></li>
+                <li><a href="data-visualization.html">Charts</a></li>
+                <li><a href="mini-games.html">Games</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Header Section -->
+        <section class="section">
+            <div class="container">
+                <div class="card" style="background: linear-gradient(135deg, #7c3aed 0%, #a855f7 100%); color: white; text-align: center;">
+                    <h1 style="color: white; margin-bottom: 1rem;">Interactive Form Validation</h1>
+                    <p style="color: rgba(255, 255, 255, 0.9); font-size: 1.1rem;">
+                        Advanced form handling with real-time validation, dynamic fields, and user-friendly interactions
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Multi-Step Registration Form -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Multi-Step Course Registration</h3>
+                        <div id="formProgress" style="font-size: 0.875rem; color: var(--primary-color); font-weight: 600;">Step 1 of 4</div>
+                    </div>
+                    
+                    <!-- Progress Bar -->
+                    <div class="progress" style="margin-bottom: 2rem;">
+                        <div class="progress-bar" id="stepProgress" style="width: 25%;"></div>
+                    </div>
+                    
+                    <form id="multiStepForm" novalidate>
+                        <!-- Step 1: Personal Information -->
+                        <div class="form-step active" id="step1">
+                            <h4 style="margin-bottom: 1.5rem; color: var(--primary-color);">Personal Information</h4>
+                            
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">First Name *</label>
+                                    <input type="text" class="form-control" name="firstName" required data-min-length="2">
+                                    <div class="error-message">Please enter your first name (minimum 2 characters)</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Last Name *</label>
+                                    <input type="text" class="form-control" name="lastName" required data-min-length="2">
+                                    <div class="error-message">Please enter your last name (minimum 2 characters)</div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Email Address *</label>
+                                <input type="email" class="form-control" name="email" required>
+                                <div class="error-message">Please enter a valid email address</div>
+                                <div class="form-hint" style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">We'll use this for course updates and notifications</div>
+                            </div>
+                            
+                            <div class="grid grid-2">
+                                <div class="form-group">
+                                    <label class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" name="phone" data-pattern="[0-9\-\+\(\)\s]+">
+                                    <div class="error-message">Please enter a valid phone number</div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Date of Birth</label>
+                                    <input type="date" class="form-control" name="dateOfBirth" data-min-age="16">
+                                    <div class="error-message">You must be at least 16 years old</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 2: Course Selection -->
+                        <div class="form-step" id="step2">
+                            <h4 style="margin-bottom: 1.5rem; color: var(--primary-color);">Course Selection</h4>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Primary Course *</label>
+                                <select class="form-control" name="primaryCourse" required onchange="updateCourseInfo(this.value)">
+                                    <option value="">Select your primary course</option>
+                                    <option value="web-dev">Web Development Bootcamp</option>
+                                    <option value="data-science">Data Science & Analytics</option>
+                                    <option value="mobile-dev">Mobile App Development</option>
+                                    <option value="ui-ux">UI/UX Design Mastery</option>
+                                    <option value="cloud">Cloud Computing & DevOps</option>
+                                    <option value="cybersecurity">Cybersecurity Fundamentals</option>
+                                </select>
+                                <div class="error-message">Please select a primary course</div>
+                            </div>
+                            
+                            <div id="courseInfo" class="card" style="background: #f8fafc; border: 1px solid #e2e8f0; display: none; margin: 1rem 0;">
+                                <!-- Course information will be populated here -->
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Additional Courses (Optional)</label>
+                                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-top: 0.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="additionalCourses" value="javascript">
+                                        <span>Advanced JavaScript</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="additionalCourses" value="react">
+                                        <span>React Framework</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="additionalCourses" value="python">
+                                        <span>Python Programming</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="additionalCourses" value="database">
+                                        <span>Database Design</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Learning Schedule *</label>
+                                <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="radio" name="schedule" value="full-time" required>
+                                        <span>Full-time (40+ hours/week)</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="radio" name="schedule" value="part-time" required>
+                                        <span>Part-time (20-30 hours/week)</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="radio" name="schedule" value="flexible" required>
+                                        <span>Flexible (10-20 hours/week)</span>
+                                    </label>
+                                </div>
+                                <div class="error-message">Please select a learning schedule</div>
+                            </div>
+                        </div>
+
+                        <!-- Step 3: Background & Goals -->
+                        <div class="form-step" id="step3">
+                            <h4 style="margin-bottom: 1.5rem; color: var(--primary-color);">Background & Goals</h4>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Current Experience Level *</label>
+                                <select class="form-control" name="experienceLevel" required onchange="showExperienceDetails(this.value)">
+                                    <option value="">Select your current level</option>
+                                    <option value="beginner">Complete Beginner</option>
+                                    <option value="some-knowledge">Some Knowledge</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                </select>
+                                <div class="error-message">Please select your experience level</div>
+                            </div>
+                            
+                            <div id="experienceDetails" style="display: none;">
+                                <div class="form-group">
+                                    <label class="form-label">Tell us about your background</label>
+                                    <textarea class="form-control" name="background" rows="3" placeholder="Describe your relevant experience, education, or projects..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Career Goals *</label>
+                                <textarea class="form-control" name="careerGoals" rows="4" required data-min-length="20" placeholder="What do you hope to achieve after completing this course? Be specific about your career objectives..."></textarea>
+                                <div class="error-message">Please describe your career goals (minimum 20 characters)</div>
+                                <div class="char-counter" style="text-align: right; font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;">0 characters</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Preferred Learning Style</label>
+                                <div style="display: grid; gap: 0.5rem;">
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="learningStyle" value="visual">
+                                        <span>Visual (diagrams, charts, videos)</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="learningStyle" value="hands-on">
+                                        <span>Hands-on (practical exercises, projects)</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="learningStyle" value="reading">
+                                        <span>Reading (documentation, articles)</span>
+                                    </label>
+                                    <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                        <input type="checkbox" name="learningStyle" value="collaborative">
+                                        <span>Collaborative (group projects, discussions)</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Step 4: Confirmation -->
+                        <div class="form-step" id="step4">
+                            <h4 style="margin-bottom: 1.5rem; color: var(--primary-color);">Review & Confirm</h4>
+                            
+                            <div id="registrationSummary" class="card" style="background: #f8fafc; border: 1px solid #e2e8f0;">
+                                <!-- Summary will be populated here -->
+                            </div>
+                            
+                            <div class="form-group" style="margin-top: 1.5rem;">
+                                <label style="display: flex; align-items: flex-start; gap: 0.5rem; cursor: pointer;">
+                                    <input type="checkbox" name="terms" required style="margin-top: 0.25rem;">
+                                    <span>I agree to the <a href="#" style="color: var(--primary-color); text-decoration: underline;">Terms of Service</a> and <a href="#" style="color: var(--primary-color); text-decoration: underline;">Privacy Policy</a> *</span>
+                                </label>
+                                <div class="error-message">You must agree to the terms and conditions</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="checkbox" name="newsletter">
+                                    <span>Subscribe to our newsletter for course updates and learning tips</span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label style="display: flex; align-items: center; gap: 0.5rem; cursor: pointer;">
+                                    <input type="checkbox" name="marketing">
+                                    <span>I'd like to receive information about new courses and special offers</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Navigation Buttons -->
+                        <div style="display: flex; justify-content: space-between; margin-top: 2rem; padding-top: 2rem; border-top: 1px solid #e5e7eb;">
+                            <button type="button" id="prevBtn" class="btn btn-secondary" onclick="previousStep()" style="display: none;">Previous</button>
+                            <div></div>
+                            <button type="button" id="nextBtn" class="btn btn-primary" onclick="nextStep()">Next</button>
+                            <button type="submit" id="submitBtn" class="btn btn-primary" style="display: none;">Complete Registration</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Dynamic Form Builder -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Dynamic Form Builder</h3>
+                        <button class="btn btn-secondary" onclick="clearDynamicForm()">Clear Form</button>
+                    </div>
+                    
+                    <div class="grid grid-2">
+                        <!-- Form Builder Controls -->
+                        <div>
+                            <h4>Available Fields</h4>
+                            <div style="display: grid; gap: 0.5rem; margin-bottom: 1rem;">
+                                <button class="btn btn-secondary btn-small" onclick="addField('text')">Add Text Input</button>
+                                <button class="btn btn-secondary btn-small" onclick="addField('email')">Add Email Input</button>
+                                <button class="btn btn-secondary btn-small" onclick="addField('number')">Add Number Input</button>
+                                <button class="btn btn-secondary btn-small" onclick="addField('select')">Add Dropdown</button>
+                                <button class="btn btn-secondary btn-small" onclick="addField('textarea')">Add Text Area</button>
+                                <button class="btn btn-secondary btn-small" onclick="addField('checkbox')">Add Checkbox</button>
+                                <button class="btn btn-secondary btn-small" onclick="addField('radio')">Add Radio Group</button>
+                                <button class="btn btn-secondary btn-small" onclick="addField('date')">Add Date Picker</button>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Form Title</label>
+                                <input type="text" class="form-control" id="formTitle" placeholder="Enter form title..." onchange="updateFormTitle()">
+                            </div>
+                            
+                            <div style="margin-top: 1rem;">
+                                <button class="btn btn-primary" onclick="exportForm()">Export Form JSON</button>
+                                <button class="btn btn-warning" onclick="previewForm()">Preview Form</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Dynamic Form Preview -->
+                        <div>
+                            <h4 id="dynamicFormTitle">Dynamic Form Preview</h4>
+                            <form id="dynamicForm" style="border: 1px solid #e5e7eb; border-radius: 8px; padding: 1.5rem; min-height: 200px; background: #fafafa;">
+                                <p class="text-muted text-center">Add fields using the controls on the left</p>
+                            </form>
+                            
+                            <div style="margin-top: 1rem;">
+                                <button class="btn btn-success" onclick="submitDynamicForm()">Test Submit</button>
+                                <button class="btn btn-info" onclick="validateDynamicForm()">Validate Form</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Real-time Validation Demo -->
+        <section class="section">
+            <div class="container">
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Real-time Validation Examples</h3>
+                        <div style="font-size: 0.875rem; color: #6b7280;">All validations happen as you type</div>
+                    </div>
+                    
+                    <form id="validationDemo">
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Username (3-20 chars, no spaces)</label>
+                                <input type="text" class="form-control" id="username" data-pattern="^[a-zA-Z0-9_]{3,20}$">
+                                <div class="error-message">Username must be 3-20 characters, letters, numbers, and underscores only</div>
+                                <div class="success-message" style="color: var(--success-color); font-size: 0.875rem; display: none;">✓ Username is available</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Strong Password</label>
+                                <input type="password" class="form-control" id="password">
+                                <div class="password-strength" style="margin-top: 0.5rem;">
+                                    <div style="display: flex; gap: 2px; margin-bottom: 0.25rem;">
+                                        <div class="strength-bar" style="height: 4px; background: #e5e7eb; border-radius: 2px; flex: 1;"></div>
+                                        <div class="strength-bar" style="height: 4px; background: #e5e7eb; border-radius: 2px; flex: 1;"></div>
+                                        <div class="strength-bar" style="height: 4px; background: #e5e7eb; border-radius: 2px; flex: 1;"></div>
+                                        <div class="strength-bar" style="height: 4px; background: #e5e7eb; border-radius: 2px; flex: 1;"></div>
+                                    </div>
+                                    <div class="strength-text" style="font-size: 0.75rem; color: #6b7280;">Enter a password</div>
+                                </div>
+                                <div class="password-requirements" style="font-size: 0.75rem; margin-top: 0.5rem;">
+                                    <div class="requirement" data-requirement="length">• At least 8 characters</div>
+                                    <div class="requirement" data-requirement="uppercase">• One uppercase letter</div>
+                                    <div class="requirement" data-requirement="lowercase">• One lowercase letter</div>
+                                    <div class="requirement" data-requirement="number">• One number</div>
+                                    <div class="requirement" data-requirement="special">• One special character</div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-2">
+                            <div class="form-group">
+                                <label class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" id="confirmPassword">
+                                <div class="error-message">Passwords do not match</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Credit Card Number</label>
+                                <input type="text" class="form-control" id="creditCard" placeholder="1234 5678 9012 3456" maxlength="19">
+                                <div class="error-message">Please enter a valid credit card number</div>
+                                <div id="cardType" style="font-size: 0.75rem; color: #6b7280; margin-top: 0.25rem;"></div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-3">
+                            <div class="form-group">
+                                <label class="form-label">URL Validation</label>
+                                <input type="url" class="form-control" id="website" placeholder="https://example.com">
+                                <div class="error-message">Please enter a valid URL</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Age (18-99)</label>
+                                <input type="number" class="form-control" id="age" min="18" max="99">
+                                <div class="error-message">Age must be between 18 and 99</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label">Future Date</label>
+                                <input type="date" class="form-control" id="futureDate">
+                                <div class="error-message">Please select a future date</div>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="button" class="btn btn-primary" onclick="validateAllFields()">Validate All Fields</button>
+                            <button type="button" class="btn btn-secondary" onclick="clearValidationDemo()">Clear Form</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <footer style="background: #1f2937; color: white; padding: 2rem 0; text-align: center; margin-top: 3rem;">
+        <div class="container">
+            <p>&copy; 2024 EduPortal Interactive - Made by Hitansh Parikh - 23CS054. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="form-validator.js"></script>
+</body>
+</html>

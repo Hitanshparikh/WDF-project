@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Develop advanced JavaScript applications with ES6+ features
+Objective: To design and implement sophisticated JavaScript applications using modern ES6+ features including classes, modules, async/await, destructuring, arrow functions, and advanced DOM manipulation. The project should demonstrate professional JavaScript development practices.
+
+Code: https://github.com/cs-cspit/Practical_9_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_9_23CS054/
+
+Learning outcome:
+• I understood modern JavaScript ES6+ syntax and features comprehensively.
+• I learnt object-oriented programming in JavaScript using classes and modules.
+• I learnt to implement asynchronous programming with Promises and async/await.
+• I gained knowledge of advanced array methods and functional programming concepts.
+• I developed skills in building complex interactive applications with clean architecture.
+• I understood JavaScript best practices and professional development workflows.

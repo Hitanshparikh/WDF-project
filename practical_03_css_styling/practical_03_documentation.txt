@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Create advanced CSS styling with animations and responsive design
+Objective: To design and implement comprehensive CSS styling including advanced selectors, animations, transitions, flexbox, grid layouts, and responsive design principles. The project should demonstrate modern CSS techniques and visual design patterns.
+
+Code: https://github.com/cs-cspit/Practical_3_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_3_23CS054/
+
+Learning outcome:
+• I understood advanced CSS selectors and pseudo-classes/pseudo-elements.
+• I learnt to create smooth animations and transitions for enhanced user experience.
+• I learnt to implement modern layout techniques using Flexbox and CSS Grid.
+• I gained knowledge of responsive design principles and media queries.
+• I developed skills in creating visually appealing interfaces with gradient backgrounds.
+• I understood CSS custom properties (variables) and their practical applications.

@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Implement JavaScript DOM manipulation and interactive features
+Objective: To design and implement dynamic web interactions using JavaScript DOM manipulation, event handling, form validation, and interactive UI components. The project should demonstrate modern ES6+ JavaScript features and best practices.
+
+Code: https://github.com/cs-cspit/Practical_4_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_4_23CS054/
+
+Learning outcome:
+• I understood DOM manipulation techniques and element selection methods.
+• I learnt event handling and creating interactive user interfaces.
+• I learnt to implement client-side form validation with JavaScript.
+• I gained knowledge of modern JavaScript ES6+ features and syntax.
+• I developed skills in creating dynamic content and real-time user interactions.
+• I understood asynchronous JavaScript programming and API integration.

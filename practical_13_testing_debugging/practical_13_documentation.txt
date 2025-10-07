@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Create comprehensive testing and debugging suite for web applications
+Objective: To design and implement a complete testing framework including unit testing, integration testing, performance testing, debugging tools, and automated testing workflows. The project should demonstrate modern testing methodologies and quality assurance practices.
+
+Code: https://github.com/cs-cspit/Practical_13_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_13_23CS054/
+
+Learning outcome:
+• I understood various testing methodologies including unit and integration testing.
+• I learnt to implement automated testing frameworks and continuous integration.
+• I learnt to use debugging tools and performance profiling techniques.
+• I gained knowledge of test-driven development (TDD) and behavior-driven development (BDD).
+• I developed skills in identifying and resolving web application performance bottlenecks.
+• I understood the importance of quality assurance in professional web development.

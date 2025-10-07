@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Create a professional project structure with HTML pages
+Objective: To design and implement a basic website structure with multiple HTML pages including home, about, and registration pages. The project should demonstrate proper HTML5 semantic markup, navigation structure, and basic web development organization principles.
+
+Code: https://github.com/cs-cspit/Practical_1_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_1_23CS054/
+
+Learning outcome:
+• I learnt how to create a proper project folder structure for web development.
+• I understood HTML5 semantic elements and proper document structure.
+• I learnt to implement navigation between multiple web pages.
+• I gained knowledge of organizing web assets and maintaining clean code structure.
+• I developed skills in creating professional-looking web page layouts.
+• I understood the importance of consistent design patterns across multiple pages.

@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TestPro Suite - Testing & Debugging Tools - Made by Hitansh Parikh - 23CS054</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- Prism.js for syntax highlighting -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet">
+    
+    <!-- Custom CSS -->
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary sticky-top">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="#home">
+                <i class="fas fa-bug me-2"></i>
+                TestPro Suite
+            </a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#home" onclick="showSection('home')">
+                            <i class="fas fa-home me-1"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#unit-testing" onclick="showSection('unit-testing')">
+                            <i class="fas fa-vial me-1"></i>
+                            Unit Testing
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#integration-testing" onclick="showSection('integration-testing')">
+                            <i class="fas fa-puzzle-piece me-1"></i>
+                            Integration Testing
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#performance-testing" onclick="showSection('performance-testing')">
+                            <i class="fas fa-tachometer-alt me-1"></i>
+                            Performance Testing
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#debugging-tools" onclick="showSection('debugging-tools')">
+                            <i class="fas fa-tools me-1"></i>
+                            Debugging Tools
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#automation" onclick="showSection('automation')">
+                            <i class="fas fa-robot me-1"></i>
+                            Test Automation
+                        </a>
+                    </li>
+                </ul>
+                
+                <div class="d-flex align-items-center">
+                    <!-- Test Status -->
+                    <div class="test-status me-3">
+                        <span class="badge bg-success" id="testStatus">
+                            <i class="fas fa-check-circle me-1"></i>
+                            All Tests Passing
+                        </span>
+                    </div>
+                    
+                    <!-- Run All Tests -->
+                    <button class="btn btn-outline-light btn-sm" onclick="runAllTests()">
+                        <i class="fas fa-play me-1"></i>
+                        Run All Tests
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <!-- Main Content -->
+            <div class="col-lg-9 main-content">
+                <!-- Home Section -->
+                <div id="homeSection" class="section active">
+                    <!-- Hero Section -->
+                    <div class="hero-section">
+                        <div class="hero-content">
+                            <h1 class="display-4 fw-bold text-gradient">
+                                Testing & Debugging Suite
+                            </h1>
+                            <p class="lead">
+                                Comprehensive testing framework with unit tests, integration tests, performance monitoring, and debugging tools
+                            </p>
+                            <div class="attribution-badge">
+                                Made by Hitansh Parikh - 23CS054
+                            </div>
+                            <div class="hero-actions mt-4">
+                                <button class="btn btn-primary btn-lg me-3" onclick="showSection('unit-testing')">
+                                    <i class="fas fa-vial me-2"></i>
+                                    Start Unit Testing
+                                </button>
+                                <button class="btn btn-outline-primary btn-lg" onclick="showSection('debugging-tools')">
+                                    <i class="fas fa-bug me-2"></i>
+                                    Debug Tools
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-image">
+                            <img src="https://via.placeholder.com/500x300/28a745/ffffff?text=TestPro+Suite" alt="TestPro Suite" class="img-fluid">
+                        </div>
+                    </div>
+                    
+                    <!-- Testing Dashboard -->
+                    <div class="dashboard-section">
+                        <h2 class="section-title">
+                            <i class="fas fa-chart-line me-2"></i>
+                            Testing Dashboard
+                        </h2>
+                        <div class="row">
+                            <div class="col-lg-8">
+                                <div class="test-overview-chart">
+                                    <canvas id="testOverviewChart" width="400" height="200"></canvas>
+                                </div>
+                            </div>
+                            <div class="col-lg-4">
+                                <div class="test-metrics">
+                                    <div class="metric-card">
+                                        <div class="metric-icon bg-success">
+                                            <i class="fas fa-check"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <h3 id="passedTests">247</h3>
+                                            <p>Tests Passed</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric-card">
+                                        <div class="metric-icon bg-danger">
+                                            <i class="fas fa-times"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <h3 id="failedTests">3</h3>
+                                            <p>Tests Failed</p>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="metric-card">
+                                        <div class="metric-icon bg-info">
+                                            <i class="fas fa-percentage"></i>
+                                        </div>
+                                        <div class="metric-info">
+                                            <h3 id="coveragePercent">94%</h3>
+                                            <p>Code Coverage</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Quick Actions -->
+                    <div class="quick-actions">
+                        <h2 class="section-title">
+                            <i class="fas fa-bolt me-2"></i>
+                            Quick Actions
+                        </h2>
+                        <div class="row">
+                            <div class="col-md-4 mb-3">
+                                <div class="action-card" onclick="runUnitTests()">
+                                    <div class="action-icon bg-primary">
+                                        <i class="fas fa-vial"></i>
+                                    </div>
+                                    <h5>Run Unit Tests</h5>
+                                    <p>Execute all unit tests and view results</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="action-card" onclick="performanceTest()">
+                                    <div class="action-icon bg-warning">
+                                        <i class="fas fa-tachometer-alt"></i>
+                                    </div>
+                                    <h5>Performance Test</h5>
+                                    <p>Analyze application performance metrics</p>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-4 mb-3">
+                                <div class="action-card" onclick="debugApplication()">
+                                    <div class="action-icon bg-info">
+                                        <i class="fas fa-bug"></i>
+                                    </div>
+                                    <h5>Debug Application</h5>
+                                    <p>Use debugging tools to find and fix issues</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Unit Testing Section -->
+                <div id="unit-testingSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-vial me-2"></i>Unit Testing Framework</h2>
+                        <p class="text-muted">Write and execute unit tests for individual components</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-code me-2"></i>Test Editor</h5>
+                                <div class="test-editor">
+                                    <div class="mb-3">
+                                        <label for="testName" class="form-label">Test Name</label>
+                                        <input type="text" class="form-control" id="testName" placeholder="Enter test name">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="testFunction" class="form-label">Function to Test</label>
+                                        <select class="form-select" id="testFunction">
+                                            <option value="calculator">Calculator Functions</option>
+                                            <option value="validation">Validation Functions</option>
+                                            <option value="utils">Utility Functions</option>
+                                            <option value="custom">Custom Function</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="testCode" class="form-label">Test Code</label>
+                                        <textarea class="form-control code-editor" id="testCode" rows="8" 
+                                                  placeholder="// Write your test code here"></textarea>
+                                    </div>
+                                    
+                                    <div class="test-actions">
+                                        <button class="btn btn-primary me-2" onclick="createTest()">
+                                            <i class="fas fa-plus me-1"></i>Create Test
+                                        </button>
+                                        <button class="btn btn-success me-2" onclick="runSingleTest()">
+                                            <i class="fas fa-play me-1"></i>Run Test
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="clearTestEditor()">
+                                            <i class="fas fa-trash me-1"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-list me-2"></i>Test Results</h5>
+                                <div class="test-results" id="unitTestResults">
+                                    <div class="no-tests">
+                                        <i class="fas fa-vial fa-3x text-muted mb-3"></i>
+                                        <p>No tests executed yet</p>
+                                        <button class="btn btn-primary btn-sm" onclick="loadSampleTests()">
+                                            Load Sample Tests
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Test Suite -->
+                    <div class="test-suite mt-4">
+                        <h5><i class="fas fa-layer-group me-2"></i>Test Suite</h5>
+                        <div class="test-suite-controls mb-3">
+                            <button class="btn btn-success me-2" onclick="runAllUnitTests()">
+                                <i class="fas fa-play me-1"></i>Run All Tests
+                            </button>
+                            <button class="btn btn-info me-2" onclick="generateCoverageReport()">
+                                <i class="fas fa-chart-bar me-1"></i>Coverage Report
+                            </button>
+                            <button class="btn btn-warning me-2" onclick="exportTestResults()">
+                                <i class="fas fa-download me-1"></i>Export Results
+                            </button>
+                            <button class="btn btn-outline-secondary" onclick="clearAllTests()">
+                                <i class="fas fa-trash me-1"></i>Clear All
+                            </button>
+                        </div>
+                        
+                        <div class="test-suite-list" id="testSuiteList">
+                            <!-- Test suite items will be populated here -->
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Integration Testing Section -->
+                <div id="integration-testingSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-puzzle-piece me-2"></i>Integration Testing</h2>
+                        <p class="text-muted">Test component interactions and API integrations</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-network-wired me-2"></i>API Testing</h5>
+                                <div class="api-tester">
+                                    <div class="row mb-3">
+                                        <div class="col-md-3">
+                                            <select class="form-select" id="httpMethod">
+                                                <option value="GET">GET</option>
+                                                <option value="POST">POST</option>
+                                                <option value="PUT">PUT</option>
+                                                <option value="DELETE">DELETE</option>
+                                                <option value="PATCH">PATCH</option>
+                                            </select>
+                                        </div>
+                                        <div class="col-md-9">
+                                            <input type="url" class="form-control" id="apiUrl" 
+                                                   placeholder="Enter API endpoint URL">
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="requestHeaders" class="form-label">Headers (JSON)</label>
+                                        <textarea class="form-control code-editor" id="requestHeaders" rows="3" 
+                                                  placeholder='{"Content-Type": "application/json"}'></textarea>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="requestBody" class="form-label">Request Body (JSON)</label>
+                                        <textarea class="form-control code-editor" id="requestBody" rows="4" 
+                                                  placeholder='{"key": "value"}'></textarea>
+                                    </div>
+                                    
+                                    <div class="api-actions mb-3">
+                                        <button class="btn btn-primary me-2" onclick="sendApiRequest()">
+                                            <i class="fas fa-paper-plane me-1"></i>Send Request
+                                        </button>
+                                        <button class="btn btn-info me-2" onclick="saveApiTest()">
+                                            <i class="fas fa-save me-1"></i>Save Test
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="clearApiTest()">
+                                            <i class="fas fa-trash me-1"></i>Clear
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="api-response" id="apiResponse">
+                                        <!-- API response will be displayed here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-history me-2"></i>Saved API Tests</h5>
+                                <div class="saved-tests" id="savedApiTests">
+                                    <div class="no-saved-tests">
+                                        <i class="fas fa-folder-open fa-2x text-muted mb-2"></i>
+                                        <p>No saved API tests</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="test-panel mt-3">
+                                <h5><i class="fas fa-clock me-2"></i>Test History</h5>
+                                <div class="test-history" id="integrationTestHistory">
+                                    <!-- Test history will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Performance Testing Section -->
+                <div id="performance-testingSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tachometer-alt me-2"></i>Performance Testing</h2>
+                        <p class="text-muted">Monitor and analyze application performance metrics</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-12">
+                            <div class="performance-dashboard">
+                                <div class="row">
+                                    <div class="col-md-3">
+                                        <div class="performance-metric">
+                                            <div class="metric-icon bg-primary">
+                                                <i class="fas fa-clock"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="loadTime">2.3s</h4>
+                                                <p>Load Time</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <div class="performance-metric">
+                                            <div class="metric-icon bg-success">
+                                                <i class="fas fa-memory"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="memoryUsage">45MB</h4>
+                                                <p>Memory Usage</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <div class="performance-metric">
+                                            <div class="metric-icon bg-warning">
+                                                <i class="fas fa-microchip"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="cpuUsage">23%</h4>
+                                                <p>CPU Usage</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="col-md-3">
+                                        <div class="performance-metric">
+                                            <div class="metric-icon bg-info">
+                                                <i class="fas fa-download"></i>
+                                            </div>
+                                            <div class="metric-info">
+                                                <h4 id="bundleSize">1.2MB</h4>
+                                                <p>Bundle Size</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-lg-8">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-chart-line me-2"></i>Performance Chart</h5>
+                                <div class="performance-chart">
+                                    <canvas id="performanceChart" width="400" height="200"></canvas>
+                                </div>
+                                
+                                <div class="performance-controls mt-3">
+                                    <button class="btn btn-primary me-2" onclick="startPerformanceTest()">
+                                        <i class="fas fa-play me-1"></i>Start Test
+                                    </button>
+                                    <button class="btn btn-warning me-2" onclick="stressTest()">
+                                        <i class="fas fa-fire me-1"></i>Stress Test
+                                    </button>
+                                    <button class="btn btn-info me-2" onclick="exportPerformanceReport()">
+                                        <i class="fas fa-file-export me-1"></i>Export Report
+                                    </button>
+                                    <button class="btn btn-secondary" onclick="clearPerformanceData()">
+                                        <i class="fas fa-trash me-1"></i>Clear Data
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-exclamation-triangle me-2"></i>Performance Issues</h5>
+                                <div class="performance-issues" id="performanceIssues">
+                                    <!-- Performance issues will be populated here -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Debugging Tools Section -->
+                <div id="debugging-toolsSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-tools me-2"></i>Debugging Tools</h2>
+                        <p class="text-muted">Advanced debugging utilities and error analysis</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-6">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-bug me-2"></i>Console Logger</h5>
+                                <div class="console-logger">
+                                    <div class="console-output" id="consoleOutput">
+                                        <!-- Console output will be displayed here -->
+                                    </div>
+                                    
+                                    <div class="console-input mt-3">
+                                        <div class="input-group">
+                                            <span class="input-group-text">></span>
+                                            <input type="text" class="form-control" id="consoleInput" 
+                                                   placeholder="Enter JavaScript code to execute">
+                                            <button class="btn btn-primary" onclick="executeConsoleCommand()">
+                                                <i class="fas fa-play"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="console-controls mt-2">
+                                        <button class="btn btn-sm btn-success me-2" onclick="addConsoleLog('info')">
+                                            <i class="fas fa-info me-1"></i>Info
+                                        </button>
+                                        <button class="btn btn-sm btn-warning me-2" onclick="addConsoleLog('warn')">
+                                            <i class="fas fa-exclamation me-1"></i>Warning
+                                        </button>
+                                        <button class="btn btn-sm btn-danger me-2" onclick="addConsoleLog('error')">
+                                            <i class="fas fa-times me-1"></i>Error
+                                        </button>
+                                        <button class="btn btn-sm btn-secondary" onclick="clearConsole()">
+                                            <i class="fas fa-trash me-1"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-6">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-search me-2"></i>Error Inspector</h5>
+                                <div class="error-inspector">
+                                    <div class="mb-3">
+                                        <label for="errorCode" class="form-label">Error Code/Stack Trace</label>
+                                        <textarea class="form-control code-editor" id="errorCode" rows="6" 
+                                                  placeholder="Paste error stack trace or code here"></textarea>
+                                    </div>
+                                    
+                                    <div class="error-actions mb-3">
+                                        <button class="btn btn-primary me-2" onclick="analyzeError()">
+                                            <i class="fas fa-search me-1"></i>Analyze Error
+                                        </button>
+                                        <button class="btn btn-info me-2" onclick="suggestFix()">
+                                            <i class="fas fa-lightbulb me-1"></i>Suggest Fix
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="clearErrorInspector()">
+                                            <i class="fas fa-trash me-1"></i>Clear
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="error-analysis" id="errorAnalysis">
+                                        <div class="no-error">
+                                            <i class="fas fa-search fa-2x text-muted mb-2"></i>
+                                            <p>Paste error code above to analyze</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="row mt-4">
+                        <div class="col-lg-12">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-network-wired me-2"></i>Network Monitor</h5>
+                                <div class="network-monitor">
+                                    <div class="network-controls mb-3">
+                                        <button class="btn btn-primary me-2" onclick="startNetworkMonitoring()">
+                                            <i class="fas fa-play me-1"></i>Start Monitoring
+                                        </button>
+                                        <button class="btn btn-danger me-2" onclick="stopNetworkMonitoring()">
+                                            <i class="fas fa-stop me-1"></i>Stop Monitoring
+                                        </button>
+                                        <button class="btn btn-info me-2" onclick="exportNetworkLogs()">
+                                            <i class="fas fa-download me-1"></i>Export Logs
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="clearNetworkLogs()">
+                                            <i class="fas fa-trash me-1"></i>Clear Logs
+                                        </button>
+                                    </div>
+                                    
+                                    <div class="network-logs" id="networkLogs">
+                                        <!-- Network logs will be displayed here -->
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Test Automation Section -->
+                <div id="automationSection" class="section">
+                    <div class="section-header">
+                        <h2><i class="fas fa-robot me-2"></i>Test Automation</h2>
+                        <p class="text-muted">Automated testing workflows and continuous integration</p>
+                    </div>
+                    
+                    <div class="row">
+                        <div class="col-lg-8">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-cogs me-2"></i>Automation Scripts</h5>
+                                <div class="automation-editor">
+                                    <div class="mb-3">
+                                        <label for="scriptName" class="form-label">Script Name</label>
+                                        <input type="text" class="form-control" id="scriptName" 
+                                               placeholder="Enter automation script name">
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="scriptType" class="form-label">Script Type</label>
+                                        <select class="form-select" id="scriptType">
+                                            <option value="selenium">Selenium WebDriver</option>
+                                            <option value="cypress">Cypress E2E</option>
+                                            <option value="jest">Jest Unit Tests</option>
+                                            <option value="mocha">Mocha Test Suite</option>
+                                            <option value="custom">Custom Script</option>
+                                        </select>
+                                    </div>
+                                    
+                                    <div class="mb-3">
+                                        <label for="automationScript" class="form-label">Automation Script</label>
+                                        <textarea class="form-control code-editor" id="automationScript" rows="12" 
+                                                  placeholder="// Write your automation script here"></textarea>
+                                    </div>
+                                    
+                                    <div class="automation-actions">
+                                        <button class="btn btn-primary me-2" onclick="saveAutomationScript()">
+                                            <i class="fas fa-save me-1"></i>Save Script
+                                        </button>
+                                        <button class="btn btn-success me-2" onclick="runAutomationScript()">
+                                            <i class="fas fa-play me-1"></i>Run Script
+                                        </button>
+                                        <button class="btn btn-info me-2" onclick="scheduleScript()">
+                                            <i class="fas fa-calendar me-1"></i>Schedule
+                                        </button>
+                                        <button class="btn btn-secondary" onclick="clearAutomationEditor()">
+                                            <i class="fas fa-trash me-1"></i>Clear
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="col-lg-4">
+                            <div class="test-panel">
+                                <h5><i class="fas fa-list me-2"></i>Automation Queue</h5>
+                                <div class="automation-queue" id="automationQueue">
+                                    <!-- Automation queue items will be populated here -->
+                                </div>
+                            </div>
+                            
+                            <div class="test-panel mt-3">
+                                <h5><i class="fas fa-chart-bar me-2"></i>Automation Results</h5>
+                                <div class="automation-results" id="automationResults">
+                                    <div class="no-results">
+                                        <i class="fas fa-robot fa-2x text-muted mb-2"></i>
+                                        <p>No automation results yet</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Sidebar -->
+            <div class="col-lg-3 sidebar">
+                <!-- Test Summary Widget -->
+                <div class="test-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-chart-pie me-2"></i>Test Summary</h5>
+                    </div>
+                    <div class="test-summary">
+                        <div class="summary-chart">
+                            <canvas id="testSummaryChart" width="200" height="200"></canvas>
+                        </div>
+                        <div class="summary-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">Total Tests:</span>
+                                <span class="stat-value" id="totalTests">250</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Passed:</span>
+                                <span class="stat-value text-success" id="passedTestsSidebar">247</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Failed:</span>
+                                <span class="stat-value text-danger" id="failedTestsSidebar">3</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">Success Rate:</span>
+                                <span class="stat-value text-info" id="successRate">98.8%</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Quick Tools Widget -->
+                <div class="tools-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-tools me-2"></i>Quick Tools</h5>
+                    </div>
+                    <div class="tools-list">
+                        <button class="tool-btn" onclick="runQuickTest()">
+                            <i class="fas fa-bolt me-2"></i>Quick Test
+                        </button>
+                        <button class="tool-btn" onclick="checkCodeQuality()">
+                            <i class="fas fa-search me-2"></i>Code Quality Check
+                        </button>
+                        <button class="tool-btn" onclick="generateTestData()">
+                            <i class="fas fa-database me-2"></i>Generate Test Data
+                        </button>
+                        <button class="tool-btn" onclick="validateForms()">
+                            <i class="fas fa-check-square me-2"></i>Form Validation
+                        </button>
+                        <button class="tool-btn" onclick="checkAccessibility()">
+                            <i class="fas fa-universal-access me-2"></i>Accessibility Check
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Recent Activity Widget -->
+                <div class="activity-widget">
+                    <div class="widget-header">
+                        <h5><i class="fas fa-history me-2"></i>Recent Activity</h5>
+                    </div>
+                    <div class="activity-list" id="recentActivity">
+                        <!-- Recent activity items will be populated here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Toast Notifications Container -->
+    <div class="toast-container position-fixed bottom-0 end-0 p-3"></div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    
+    <!-- Prism.js for syntax highlighting -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+</body>
+</html>

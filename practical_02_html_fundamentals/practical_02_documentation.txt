@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Implement HTML fundamentals with forms and semantic markup
+Objective: To design and implement comprehensive HTML structures including various form elements, semantic HTML5 tags, tables, lists, and multimedia content. The project should demonstrate proper use of HTML attributes, form validation, and accessibility principles.
+
+Code: https://github.com/cs-cspit/Practical_2_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_2_23CS054/
+
+Learning outcome:
+• I understood comprehensive HTML5 semantic elements and their proper usage.
+• I learnt to create various types of forms with different input elements.
+• I learnt to implement client-side form validation using HTML5 attributes.
+• I gained knowledge of creating accessible web content with proper markup.
+• I developed skills in organizing content with tables, lists, and multimedia elements.
+• I understood the importance of semantic HTML for SEO and accessibility.

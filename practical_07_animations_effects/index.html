@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Animations & Effects - Hitansh Parikh</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="styles.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-magic"></i>
+                <span>Animation Studio</span>
+            </div>
+            <div class="nav-menu" id="navMenu">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#animations" class="nav-link">Animations</a>
+                <a href="#effects" class="nav-link">Effects</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#playground" class="nav-link">Playground</a>
+            </div>
+            <div class="nav-toggle" id="navToggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="floating-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+                <div class="shape shape-4"></div>
+                <div class="shape shape-5"></div>
+            </div>
+        </div>
+        
+        <div class="hero-content">
+            <h1 class="hero-title">
+                <span class="word" data-delay="0">CSS</span>
+                <span class="word" data-delay="200">Animation</span>
+                <span class="word" data-delay="400">Showcase</span>
+            </h1>
+            <p class="hero-subtitle typewriter">Explore the power of CSS animations and effects</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary pulse-btn">
+                    <i class="fas fa-play"></i>
+                    Start Exploring
+                </button>
+                <button class="btn btn-secondary glow-btn">
+                    <i class="fas fa-code"></i>
+                    View Code
+                </button>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-arrow bounce"></div>
+        </div>
+    </section>
+
+    <!-- Animations Section -->
+    <section id="animations" class="section">
+        <div class="container">
+            <h2 class="section-title slide-in-left">Animation Types</h2>
+            
+            <div class="animation-grid">
+                <!-- Transform Animations -->
+                <div class="animation-card fade-in-up" data-delay="100">
+                    <div class="card-header">
+                        <i class="fas fa-arrows-alt"></i>
+                        <h3>Transform Effects</h3>
+                    </div>
+                    <div class="animation-demo">
+                        <div class="demo-box transform-demo">
+                            <div class="transform-item scale-hover">Scale</div>
+                            <div class="transform-item rotate-hover">Rotate</div>
+                            <div class="transform-item translate-hover">Translate</div>
+                            <div class="transform-item skew-hover">Skew</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Keyframe Animations -->
+                <div class="animation-card fade-in-up" data-delay="200">
+                    <div class="card-header">
+                        <i class="fas fa-film"></i>
+                        <h3>Keyframe Animations</h3>
+                    </div>
+                    <div class="animation-demo">
+                        <div class="demo-box">
+                            <div class="keyframe-item bounce-animation">Bounce</div>
+                            <div class="keyframe-item shake-animation">Shake</div>
+                            <div class="keyframe-item wobble-animation">Wobble</div>
+                            <div class="keyframe-item flash-animation">Flash</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Loading Animations -->
+                <div class="animation-card fade-in-up" data-delay="300">
+                    <div class="card-header">
+                        <i class="fas fa-spinner"></i>
+                        <h3>Loading Animations</h3>
+                    </div>
+                    <div class="animation-demo">
+                        <div class="demo-box">
+                            <div class="loader spinner-loader"></div>
+                            <div class="loader dots-loader">
+                                <div></div><div></div><div></div>
+                            </div>
+                            <div class="loader wave-loader">
+                                <div></div><div></div><div></div><div></div>
+                            </div>
+                            <div class="loader pulse-loader"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Effects Section -->
+    <section id="effects" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title slide-in-right">Visual Effects</h2>
+            
+            <div class="effects-grid">
+                <!-- Hover Effects -->
+                <div class="effect-card fade-in-up" data-delay="100">
+                    <h3>Hover Effects</h3>
+                    <div class="hover-effects">
+                        <div class="hover-item hover-zoom">
+                            <i class="fas fa-search-plus"></i>
+                            <span>Zoom</span>
+                        </div>
+                        <div class="hover-item hover-flip">
+                            <div class="flip-inner">
+                                <div class="flip-front">
+                                    <i class="fas fa-sync-alt"></i>
+                                    <span>Flip</span>
+                                </div>
+                                <div class="flip-back">
+                                    <i class="fas fa-heart"></i>
+                                    <span>Flipped!</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="hover-item hover-slide">
+                            <div class="slide-content">
+                                <i class="fas fa-arrow-right"></i>
+                                <span>Slide</span>
+                            </div>
+                            <div class="slide-overlay">
+                                <span>Revealed!</span>
+                            </div>
+                        </div>
+                        <div class="hover-item hover-glow">
+                            <i class="fas fa-star"></i>
+                            <span>Glow</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Text Effects -->
+                <div class="effect-card fade-in-up" data-delay="200">
+                    <h3>Text Effects</h3>
+                    <div class="text-effects">
+                        <div class="text-effect gradient-text">Gradient Text</div>
+                        <div class="text-effect neon-text">Neon Glow</div>
+                        <div class="text-effect typing-text">Typing Effect...</div>
+                        <div class="text-effect glitch-text" data-text="Glitch Effect">Glitch Effect</div>
+                    </div>
+                </div>
+
+                <!-- Particle Effects -->
+                <div class="effect-card fade-in-up" data-delay="300">
+                    <h3>Particle Effects</h3>
+                    <div class="particle-container">
+                        <div class="particles" id="particles"></div>
+                        <button class="particle-btn" onclick="createParticles()">
+                            <i class="fas fa-magic"></i>
+                            Generate Particles
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section">
+        <div class="container">
+            <h2 class="section-title">Animation Gallery</h2>
+            
+            <div class="gallery-grid">
+                <div class="gallery-item" data-category="transforms">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <div class="demo-animation morphing-shape"></div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Morphing Shapes</h4>
+                            <p>CSS shape transformations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="keyframes">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <div class="demo-animation floating-elements">
+                                <div class="float-item"></div>
+                                <div class="float-item"></div>
+                                <div class="float-item"></div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Floating Elements</h4>
+                            <p>Smooth floating animations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="effects">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <div class="demo-animation wave-effect">
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                                <div class="wave"></div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Wave Effects</h4>
+                            <p>Animated wave patterns</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="transforms">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <div class="demo-animation cube-3d">
+                                <div class="cube-face front">Front</div>
+                                <div class="cube-face back">Back</div>
+                                <div class="cube-face right">Right</div>
+                                <div class="cube-face left">Left</div>
+                                <div class="cube-face top">Top</div>
+                                <div class="cube-face bottom">Bottom</div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>3D Cube</h4>
+                            <p>CSS 3D transformations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="keyframes">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <div class="demo-animation clock-animation">
+                                <div class="clock-face">
+                                    <div class="clock-hand hour-hand"></div>
+                                    <div class="clock-hand minute-hand"></div>
+                                    <div class="clock-center"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Animated Clock</h4>
+                            <p>Time-based animations</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="gallery-item" data-category="effects">
+                    <div class="gallery-card">
+                        <div class="gallery-image">
+                            <div class="demo-animation matrix-rain">
+                                <div class="rain-column"></div>
+                                <div class="rain-column"></div>
+                                <div class="rain-column"></div>
+                                <div class="rain-column"></div>
+                            </div>
+                        </div>
+                        <div class="gallery-info">
+                            <h4>Matrix Rain</h4>
+                            <p>Falling text effect</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Playground Section -->
+    <section id="playground" class="section bg-dark">
+        <div class="container">
+            <h2 class="section-title">Animation Playground</h2>
+            
+            <div class="playground-content">
+                <div class="playground-controls">
+                    <h3>Interactive Controls</h3>
+                    
+                    <div class="control-group">
+                        <label for="animationSpeed">Animation Speed:</label>
+                        <input type="range" id="animationSpeed" min="0.5" max="3" step="0.1" value="1">
+                        <span id="speedValue">1x</span>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="animationType">Animation Type:</label>
+                        <select id="animationType">
+                            <option value="bounce">Bounce</option>
+                            <option value="rotate">Rotate</option>
+                            <option value="scale">Scale</option>
+                            <option value="fade">Fade</option>
+                            <option value="slide">Slide</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-group">
+                        <label for="easing">Easing Function:</label>
+                        <select id="easing">
+                            <option value="ease">Ease</option>
+                            <option value="ease-in">Ease In</option>
+                            <option value="ease-out">Ease Out</option>
+                            <option value="ease-in-out">Ease In Out</option>
+                            <option value="linear">Linear</option>
+                        </select>
+                    </div>
+                    
+                    <div class="control-buttons">
+                        <button class="btn btn-primary" onclick="playAnimation()">
+                            <i class="fas fa-play"></i> Play
+                        </button>
+                        <button class="btn btn-secondary" onclick="pauseAnimation()">
+                            <i class="fas fa-pause"></i> Pause
+                        </button>
+                        <button class="btn btn-danger" onclick="resetAnimation()">
+                            <i class="fas fa-stop"></i> Reset
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="playground-demo">
+                    <div class="demo-stage">
+                        <div class="demo-element" id="playgroundElement">
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="code-output">
+                        <h4>Generated CSS:</h4>
+                        <pre id="generatedCSS">
+.demo-element {
+    animation: bounce 1s ease infinite;
+}
+                        </pre>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>CSS Animation Studio</h3>
+                    <p>Exploring the creative possibilities of CSS animations and effects</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#animations">Animations</a></li>
+                        <li><a href="#effects">Effects</a></li>
+                        <li><a href="#gallery">Gallery</a></li>
+                        <li><a href="#playground">Playground</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Created By</h4>
+                    <p><strong>Hitansh Parikh</strong></p>
+                    <p>Student ID: 23CS054</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 CSS Animation Studio. Made with <i class="fas fa-heart pulse"></i> and CSS</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

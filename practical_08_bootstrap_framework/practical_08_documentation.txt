@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Implement Bootstrap framework for rapid UI development
+Objective: To design and implement a professional website using Bootstrap framework including grid system, components, utilities, responsive navigation, forms, and interactive elements. The project should demonstrate efficient use of Bootstrap's component library and customization options.
+
+Code: https://github.com/cs-cspit/Practical_8_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_8_23CS054/
+
+Learning outcome:
+• I understood Bootstrap's grid system and responsive layout principles.
+• I learnt to implement Bootstrap components (navbar, cards, modals, forms).
+• I learnt to customize Bootstrap themes and utility classes effectively.
+• I gained knowledge of Bootstrap's JavaScript plugins and interactive features.
+• I developed skills in rapid prototyping and consistent UI design patterns.
+• I understood the benefits and limitations of CSS frameworks in web development.

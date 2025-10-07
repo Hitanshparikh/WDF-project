@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Implement web security with authentication and encryption systems
+Objective: To design and implement comprehensive web security measures including secure user authentication, password hashing, data encryption, session management, CSRF protection, and SQL injection prevention. The project should demonstrate modern security practices and vulnerability mitigation.
+
+Code: https://github.com/cs-cspit/Practical_12_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_12_23CS054/
+
+Learning outcome:
+• I understood password hashing techniques using bcrypt and security salts.
+• I learnt to implement secure session management and CSRF token protection.
+• I learnt to prevent SQL injection attacks using prepared statements.
+• I gained knowledge of data encryption and secure communication protocols.
+• I developed skills in vulnerability assessment and security testing methodologies.
+• I understood compliance requirements and security best practices for web applications.

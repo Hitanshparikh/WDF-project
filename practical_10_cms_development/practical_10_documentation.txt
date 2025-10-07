@@ -1,0 +1,20 @@
+PROBLEM STATEMENT:
+Create a Content Management System (CMS) with admin panel
+Objective: To design and implement a complete Content Management System using PHP and MySQL including admin authentication, content creation, editing, deletion, user management, and file upload functionality. The system should demonstrate advanced database operations and security practices.
+
+Code: https://github.com/cs-cspit/Practical_10_23CS054
+
+Screenshot
+
+ITUE203: WEB DEVELOPMENT FRAMEWORKS ID: 23CS054_Hitansh Parikh
+Page 1 of 1
+
+Output :- https://cs-cspit.github.io/Practical_10_23CS054/
+
+Learning outcome:
+• I understood complex database schema design for content management systems.
+• I learnt advanced PHP programming including file uploads and image handling.
+• I learnt to implement role-based access control and admin authentication.
+• I gained knowledge of creating WYSIWYG editors and rich content management.
+• I developed skills in building scalable web applications with modular architecture.
+• I understood security considerations in content management and data validation.
